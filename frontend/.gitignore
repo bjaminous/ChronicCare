@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Production
+dist/
+dist-ssr/
+build/
+
+# IDEs and OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.swo
+
+# Environment
+.env
+*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Other
+coverage/
+cypress/videos/
+cypress/screenshots/
+.eslintcache

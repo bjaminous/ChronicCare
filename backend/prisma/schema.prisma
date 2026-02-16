@@ -1,0 +1,206 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// User model - Base user table with role
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  firstName String
+  lastName  String
+  role      Role     @default(PATIENT)
+  phone     String?
+  address   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  patient   Patient?
+  medecin   Medecin?
+  messages  Message[]
+
+  @@map("users")
+}
+
+// Patient model - Extends User for patients
+model Patient {
+  id              Int      @id @default(autoincrement())
+  userId          Int      @unique
+  dateOfBirth     DateTime
+  bloodType       String?
+  chronicDiseases String?  // JSON string or comma-separated
+  allergies       String?  // JSON string or comma-separated
+  emergencyContact String?
+  assignedMedecinId Int?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  // Relations
+  user            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  assignedMedecin Medecin?     @relation("AssignedPatients", fields: [assignedMedecinId], references: [id])
+  constantes      Constante[]
+  alertes         Alerte[]
+  rendezVous      RendezVous[]
+
+  @@map("patients")
+}
+
+// Medecin model - Extends User for doctors
+model Medecin {
+  id             Int      @id @default(autoincrement())
+  userId         Int      @unique
+  specialization String
+  licenseNumber  String   @unique
+  yearsOfExperience Int?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  // Relations
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  patients       Patient[]    @relation("AssignedPatients")
+  rendezVous     RendezVous[]
+  disponibilites Disponibilite[]
+
+  @@map("medecins")
+}
+
+// Disponibilite model - Doctor availability slots
+model Disponibilite {
+  id         Int      @id @default(autoincrement())
+  medecinId  Int
+  dateTime   DateTime
+  isReserved Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  // Relations
+  medecin    Medecin  @relation(fields: [medecinId], references: [id], onDelete: Cascade)
+
+  @@map("disponibilites")
+  @@index([medecinId, dateTime])
+}
+
+// Constante model - Health measurements
+model Constante {
+  id                Int      @id @default(autoincrement())
+  patientId         Int
+  systolicBP        Int?     // Systolic Blood Pressure
+  diastolicBP       Int?     // Diastolic Blood Pressure
+  heartRate         Int?     // BPM
+  bloodGlucose      Float?   // mg/dL
+  weight            Float?   // kg
+  temperature       Float?   // Celsius
+  oxygenSaturation  Int?     // SpO2 percentage
+  notes             String?  @db.Text
+  measuredAt        DateTime @default(now())
+  createdAt         DateTime @default(now())
+
+  // Relations
+  patient           Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  alertes           Alerte[]
+
+  @@map("constantes")
+  @@index([patientId, measuredAt])
+}
+
+// Alerte model - Automatic alerts
+model Alerte {
+  id          Int           @id @default(autoincrement())
+  patientId   Int
+  constanteId Int?
+  type        AlerteType
+  severity    AlerteSeverity
+  message     String        @db.Text
+  isResolved  Boolean       @default(false)
+  resolvedAt  DateTime?
+  resolvedBy  String?
+  createdAt   DateTime      @default(now())
+
+  // Relations
+  patient     Patient       @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  constante   Constante?    @relation(fields: [constanteId], references: [id])
+
+  @@map("alertes")
+  @@index([patientId, isResolved])
+}
+
+// RendezVous model - Appointments
+model RendezVous {
+  id          Int               @id @default(autoincrement())
+  patientId   Int
+  medecinId   Int
+  dateTime    DateTime
+  duration    Int               @default(30) // minutes
+  status      RendezVousStatus  @default(SCHEDULED)
+  reason      String?           @db.Text
+  notes       String?           @db.Text
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  // Relations
+  patient     Patient           @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  medecin     Medecin           @relation(fields: [medecinId], references: [id], onDelete: Cascade)
+
+  @@map("rendez_vous")
+  @@index([patientId, dateTime])
+  @@index([medecinId, dateTime])
+}
+
+// Message model - Messaging between patient and doctor
+model Message {
+  id         Int      @id @default(autoincrement())
+  senderId   Int
+  receiverId Int
+  subject    String?
+  content    String   @db.Text
+  isRead     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  // Relations
+  sender     User     @relation(fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@map("messages")
+  @@index([senderId, receiverId])
+}
+
+// Enums
+enum Role {
+  PATIENT
+  MEDECIN
+  ADMIN
+}
+
+enum AlerteType {
+  HIGH_BLOOD_PRESSURE
+  LOW_BLOOD_PRESSURE
+  HIGH_GLUCOSE
+  LOW_GLUCOSE
+  ABNORMAL_HEART_RATE
+  LOW_OXYGEN
+  CRITICAL_WEIGHT_CHANGE
+  MISSED_MEASUREMENT
+  OTHER
+}
+
+enum AlerteSeverity {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum RendezVousStatus {
+  SCHEDULED
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
