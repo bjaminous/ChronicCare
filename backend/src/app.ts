@@ -7,6 +7,7 @@ import medecinRoutes from './routes/medecin.routes';
 import adminRoutes from './routes/admin.routes';
 import constanteRoutes from './routes/constante.routes';
 import assistantRoutes from './routes/assistant.routes';
+import messageRoutes from './routes/messages';
 import logger from './utils/logger';
 
 // Load environment variables
@@ -35,6 +36,7 @@ app.use('/api/medecins', medecinRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/constantes', constanteRoutes);
 app.use('/api/assistant', assistantRoutes);
+app.use('/api/messages', messageRoutes);
 
 // Health check route
 app.get('/health', (_req: Request, res: Response) => {
@@ -53,6 +55,7 @@ app.get('/', (_req: Request, res: Response) => {
             admin: '/api/admin',
             constantes: '/api/constantes',
             assistant: '/api/assistant',
+            messages: '/api/messages',
         },
     });
 });

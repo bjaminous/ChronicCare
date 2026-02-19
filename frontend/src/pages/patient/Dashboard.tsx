@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '../../hooks/useAuth';
 import api from '../../services/api';
-import { messageService } from '../../services/messageService';
+import { messageService, ConversationSummary } from '../../services/messageService';
 import Card from '../../components/common/Card';
 import Button from '../../components/common/Button';
 import LineChart from '../../components/charts/LineChart';
-import { Constante, Alerte, RendezVous, Message } from '../../types/constante.types';
+import { Constante, Alerte, RendezVous } from '../../types/constante.types';
 import { Link } from 'react-router-dom';
 
 const PatientDashboard: React.FC = () => {
@@ -14,20 +14,20 @@ const PatientDashboard: React.FC = () => {
         latestConstantes: Constante[];
         unresolvedAlertes: Alerte[];
         upcomingRendezVous: RendezVous[];
-        recentMessages: Message[];
+        recentConversations: ConversationSummary[];
     } | null>(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         const fetchDashboardData = async () => {
             try {
-                const [dashboardRes, messagesRes] = await Promise.all([
+                const [dashboardRes, conversationsRes] = await Promise.all([
                     api.get('/patients/dashboard'),
-                    messageService.getMessages()
+                    messageService.getConversations()
                 ]);
                 setData({
                     ...dashboardRes.data,
-                    recentMessages: messagesRes.slice(0, 3) // Only show latest 3
+                    recentConversations: conversationsRes.slice(0, 3) // Show latest 3
                 });
             } catch (err) {
                 console.error('Error fetching dashboard data:', err);
@@ -198,12 +198,21 @@ const PatientDashboard: React.FC = () => {
                     {/* Recent Messages */}
                     <Card header="Messages Récents">
                         <div className="space-y-4">
-                            {data?.recentMessages && data.recentMessages.length > 0 ? (
-                                data.recentMessages.map((msg) => (
-                                    <div key={msg.id} className="p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer">
-                                        <p className="text-xs font-bold text-gray-800">{msg.senderId === user?.id ? 'Vous' : 'Équipe Médicale'}</p>
-                                        <p className="text-sm text-gray-600 line-clamp-1 truncate">{msg.content}</p>
-                                        <p className="text-[10px] text-gray-400 mt-1">{new Date(msg.createdAt).toLocaleDateString()}</p>
+                            {data?.recentConversations && data.recentConversations.length > 0 ? (
+                                data.recentConversations.map((conv) => (
+                                    <div key={conv.partnerId} className="p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer">
+                                        <p className="text-xs font-bold text-gray-800">
+                                            Dr {conv.partnerFirstName} {conv.partnerLastName}
+                                        </p>
+                                        <p className="text-sm text-gray-600 line-clamp-1 truncate">{conv.lastMessage}</p>
+                                        <div className="flex items-center justify-between mt-1">
+                                            <p className="text-[10px] text-gray-400">{new Date(conv.lastMessageAt).toLocaleDateString()}</p>
+                                            {conv.unreadCount > 0 && (
+                                                <span className="text-[10px] bg-emerald-100 text-emerald-700 font-semibold px-1.5 py-0.5 rounded-full">
+                                                    {conv.unreadCount} non lu
+                                                </span>
+                                            )}
+                                        </div>
                                     </div>
                                 ))
                             ) : (

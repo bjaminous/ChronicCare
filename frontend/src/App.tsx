@@ -27,6 +27,7 @@ import AlertesList from './pages/medecin/Alertes';
 import Agenda from './pages/medecin/Agenda';
 import DossierPatient from './pages/medecin/DossierPatient';
 import ConsulterPatient from './pages/medecin/ConsulterPatient';
+import MedecinMessages from './pages/medecin/Messages';
 import Assistant from './pages/Support/Assistant';
 
 // Admin Pages
@@ -101,8 +102,13 @@ const App: React.FC = () => {
 
                     {/* Shared/Patient Routes */}
                     <Route path="/messages" element={
-                        <ProtectedRoute allowedRoles={[Role.PATIENT, Role.MEDECIN]}>
+                        <ProtectedRoute allowedRoles={[Role.PATIENT]}>
                             <Messages />
+                        </ProtectedRoute>
+                    } />
+                    <Route path="/medecin/messages" element={
+                        <ProtectedRoute allowedRoles={[Role.MEDECIN]}>
+                            <MedecinMessages />
                         </ProtectedRoute>
                     } />
                     <Route path="/rendez-vous" element={
