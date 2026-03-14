@@ -85,7 +85,7 @@ const Register: React.FC = () => {
                         <div className="bg-white rounded-lg p-1 shadow-md group-hover:scale-110 transition-transform">
                             <img src={logo} alt="Logo" className="w-10 h-10 object-contain" />
                         </div>
-                        <span className="text-2xl font-bold text-white tracking-tight">ChronicCare</span>
+                        <span className="text-2xl font-bold text-white tracking-tight">VitaCare</span>
                     </Link>
                     <h1 className="text-3xl font-extrabold text-white mb-8 tracking-wide">Créer votre compte</h1>
 
@@ -316,7 +316,7 @@ const Register: React.FC = () => {
                 </Card>
 
                 <p className="text-center text-white text-sm mt-10 opacity-70 font-medium tracking-wide">
-                    ChronicCare &copy; {new Date().getFullYear()} — Tous droits réservés.
+                    VitaCare &copy; {new Date().getFullYear()} — Tous droits réservés.
                 </p>
             </div>
         </div>

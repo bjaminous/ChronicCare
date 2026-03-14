@@ -206,7 +206,9 @@ const PatientDashboard: React.FC = () => {
                                         </p>
                                         <p className="text-sm text-gray-600 line-clamp-1 truncate">{conv.lastMessage}</p>
                                         <div className="flex items-center justify-between mt-1">
-                                            <p className="text-[10px] text-gray-400">{new Date(conv.lastMessageAt).toLocaleDateString()}</p>
+                                            <p className="text-[10px] text-gray-400">
+                                                {conv.lastMessageAt ? new Date(conv.lastMessageAt).toLocaleDateString() : 'Nouveau'}
+                                            </p>
                                             {conv.unreadCount > 0 && (
                                                 <span className="text-[10px] bg-emerald-100 text-emerald-700 font-semibold px-1.5 py-0.5 rounded-full">
                                                     {conv.unreadCount} non lu

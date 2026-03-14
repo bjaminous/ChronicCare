@@ -33,7 +33,7 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
                 )}
                 <Link to="/" className="flex items-center gap-2">
                     <img src={logo} alt="Logo" className="w-8 h-8 object-contain" />
-                    <span className="text-xl font-bold text-gray-800 tracking-tight hidden sm:block">ChronicCare</span>
+                    <span className="text-xl font-bold text-gray-800 tracking-tight hidden sm:block">VitaCare</span>
                 </Link>
             </div>
 

@@ -14,7 +14,7 @@ const Assistant: React.FC = () => {
     const [messages, setMessages] = useState<Message[]>([
         {
             id: '1',
-            text: "Bonjour ! Je suis votre assistant ChronicCare. Comment puis-je vous aider aujourd'hui ?",
+            text: "Bonjour ! Je suis votre assistant VitaCare. Comment puis-je vous aider aujourd'hui ?",
             sender: 'assistant',
             timestamp: new Date()
         }
@@ -81,7 +81,7 @@ const Assistant: React.FC = () => {
             <div className="flex justify-between items-center bg-white p-6 rounded-3xl shadow-sm border border-gray-100">
                 <div>
                     <h1 className="text-2xl font-black text-gray-900">Assistant Support</h1>
-                    <p className="text-sm text-gray-500">Posez vos questions sur l'utilisation de ChronicCare</p>
+                    <p className="text-sm text-gray-500">Posez vos questions sur l'utilisation de VitaCare</p>
                 </div>
                 <div className="w-12 h-12 bg-primary-100 rounded-2xl flex items-center justify-center text-primary-600">
                     <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">

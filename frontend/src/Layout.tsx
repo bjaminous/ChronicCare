@@ -2,6 +2,7 @@ import React, { ReactNode } from 'react';
 import Header from './components/layout/Header';
 import Sidebar from './components/layout/Sidebar';
 import Footer from './components/layout/Footer';
+import ChatbotWidget from './components/chatbot/ChatbotWidget';
 
 interface LayoutProps {
     children: ReactNode;
@@ -36,6 +37,7 @@ const Layout: React.FC<LayoutProps> = ({ children, showSidebar = true }) => {
                         <Footer />
                     </div>
                 </main>
+                <ChatbotWidget />
             </div>
         </div>
     );

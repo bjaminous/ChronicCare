@@ -111,7 +111,7 @@ const ForgotPassword: React.FC = () => {
                 </Card>
 
                 <p className="text-center text-white text-sm mt-10 opacity-70 font-medium tracking-wide">
-                    &copy; {new Date().getFullYear()} ChronicCare. Soutien technique disponible 24/7.
+                    &copy; {new Date().getFullYear()} VitaCare. Soutien technique disponible 24/7.
                 </p>
             </div>
         </div>

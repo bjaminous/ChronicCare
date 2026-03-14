@@ -1,6 +1,6 @@
 /**
  * messageService.ts
- * Type-safe service layer for the ChronicCare messaging API.
+ * Type-safe service layer for the VitaCare messaging API.
  * Talks to GET/POST/PUT /api/messages/* endpoints.
  */
 import api from './api';

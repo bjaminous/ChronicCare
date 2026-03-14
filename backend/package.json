@@ -1,7 +1,7 @@
 {
-  "name": "chroniccare-backend",
+  "name": "vitacare-backend",
   "version": "1.0.0",
-  "description": "ChronicCare - Backend API for chronic patient monitoring",
+  "description": "VitaCare - Backend API for chronic patient monitoring",
   "main": "dist/server.js",
   "scripts": {
     "dev": "nodemon src/server.ts",

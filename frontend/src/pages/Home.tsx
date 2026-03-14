@@ -8,9 +8,9 @@ const Home: React.FC = () => {
             {/* Navbar */}
             <nav className="sticky top-0 z-50 glass px-6 py-4 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                    <img src={logo} alt="ChronicCare Logo" className="w-10 h-10 object-contain" />
+                    <img src={logo} alt="VitaCare Logo" className="w-10 h-10 object-contain" />
                     <span className="text-2xl font-bold bg-gradient-to-r from-primary-700 to-primary-500 bg-clip-text text-transparent">
-                        ChronicCare
+                        VitaCare
                     </span>
                 </div>
                 <div className="flex items-center gap-4">
@@ -166,7 +166,7 @@ const Home: React.FC = () => {
                 <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
                     <div className="flex items-center gap-2 text-white">
                         <img src={logo} alt="Logo" className="w-8 h-8 object-contain" />
-                        <span className="text-xl font-bold">ChronicCare</span>
+                        <span className="text-xl font-bold">VitaCare</span>
                     </div>
                     <div className="flex gap-8 text-gray-400 text-sm">
                         <a href="#" className="hover:text-primary-400">À propos</a>
@@ -174,7 +174,7 @@ const Home: React.FC = () => {
                         <a href="#" className="hover:text-primary-400">Mentions légales</a>
                     </div>
                     <div className="text-gray-500 text-sm">
-                        &copy; 2026 ChronicCare. Tous droits réservés.
+                        &copy; 2026 VitaCare. Tous droits réservés.
                     </div>
                 </div>
             </footer>

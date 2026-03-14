@@ -19,6 +19,7 @@ import Constantes from './pages/patient/Constantes';
 import Graphiques from './pages/patient/Graphiques';
 import Messages from './pages/patient/Messages';
 import RendezVousPage from './pages/patient/RendezVous';
+import PatientChatbot from './pages/patient/Chatbot';
 
 // Medecin Pages
 import MedecinDashboard from './pages/medecin/Dashboard';
@@ -28,6 +29,7 @@ import Agenda from './pages/medecin/Agenda';
 import DossierPatient from './pages/medecin/DossierPatient';
 import ConsulterPatient from './pages/medecin/ConsulterPatient';
 import MedecinMessages from './pages/medecin/Messages';
+import MedecinChatbot from './pages/medecin/Chatbot';
 import Assistant from './pages/Support/Assistant';
 
 // Admin Pages
@@ -116,6 +118,11 @@ const App: React.FC = () => {
                             <RendezVousPage />
                         </ProtectedRoute>
                     } />
+                    <Route path="/glossaire" element={
+                        <ProtectedRoute allowedRoles={[Role.PATIENT]}>
+                            <PatientChatbot />
+                        </ProtectedRoute>
+                    } />
 
                     {/* Medecin Routes */}
                     <Route path="/medecin/patients" element={
@@ -141,6 +148,11 @@ const App: React.FC = () => {
                     <Route path="/medecin/agenda" element={
                         <ProtectedRoute allowedRoles={[Role.MEDECIN]}>
                             <Agenda />
+                        </ProtectedRoute>
+                    } />
+                    <Route path="/medecin/glossaire" element={
+                        <ProtectedRoute allowedRoles={[Role.MEDECIN]}>
+                            <MedecinChatbot />
                         </ProtectedRoute>
                     } />
 

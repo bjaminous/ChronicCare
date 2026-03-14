@@ -1,6 +1,6 @@
 /**
  * patient/Messages.tsx
- * Patient messaging interface for ChronicCare.
+ * Patient messaging interface for VitaCare.
  *
  * Layout:
  *  ┌──────────────────────────────────────────┐

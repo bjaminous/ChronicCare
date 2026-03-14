@@ -48,7 +48,7 @@ const Login: React.FC = () => {
                     <div className="inline-flex items-center justify-center p-2 bg-white bg-opacity-20 backdrop-blur-md rounded-2xl shadow-xl mb-6 border border-white border-opacity-30">
                         <img src={logo} alt="Logo" className="w-16 h-16 object-contain" />
                     </div>
-                    <h1 className="text-4xl font-extrabold text-white tracking-tight drop-shadow-md">ChronicCare</h1>
+                    <h1 className="text-4xl font-extrabold text-white tracking-tight drop-shadow-md">VitaCare</h1>
                     <p className="text-primary-50 mt-3 font-medium opacity-90">Votre santé, notre priorité au quotidien</p>
                 </div>
 
@@ -117,7 +117,7 @@ const Login: React.FC = () => {
                 </Card>
 
                 <p className="text-center text-white text-sm mt-10 opacity-70 font-medium tracking-wide">
-                    &copy; {new Date().getFullYear()} ChronicCare. Environnement sécurisé SSL.
+                    &copy; {new Date().getFullYear()} VitaCare. Environnement sécurisé SSL.
                 </p>
             </div>
         </div>

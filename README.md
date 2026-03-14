@@ -1,4 +1,4 @@
-# ChronicCare 🏥
+# VitaCare 🏥
 
 Une plateforme complète et professionnelle pour le suivi des patients chroniques et la gestion des constantes de santé.
 
@@ -36,7 +36,7 @@ Une plateforme complète et professionnelle pour le suivi des patients chronique
 - npm ou yarn
 
 ### 1. Configuration de la base de données
-Créez une base de données MySQL nommée `chronic_care`.
+Créez une base de données MySQL nommée `vitacare`.
 
 ### 2. Backend
 ```bash

@@ -8,6 +8,8 @@ import adminRoutes from './routes/admin.routes';
 import constanteRoutes from './routes/constante.routes';
 import assistantRoutes from './routes/assistant.routes';
 import messageRoutes from './routes/messages';
+import chatbotRoutes from './routes/chatbot';
+import medicalTermsRoutes from './routes/medicalTerms';
 import logger from './utils/logger';
 
 // Load environment variables
@@ -37,6 +39,8 @@ app.use('/api/admin', adminRoutes);
 app.use('/api/constantes', constanteRoutes);
 app.use('/api/assistant', assistantRoutes);
 app.use('/api/messages', messageRoutes);
+app.use('/api/chatbot', chatbotRoutes);
+app.use('/api/medical-terms', medicalTermsRoutes);
 
 // Health check route
 app.get('/health', (_req: Request, res: Response) => {
@@ -46,7 +50,7 @@ app.get('/health', (_req: Request, res: Response) => {
 // Root route
 app.get('/', (_req: Request, res: Response) => {
     res.status(200).json({
-        message: 'ChronicCare API',
+        message: 'VitaCare API',
         version: '1.0.0',
         endpoints: {
             auth: '/api/auth',

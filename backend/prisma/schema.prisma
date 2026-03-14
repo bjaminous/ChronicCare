@@ -27,6 +27,7 @@ model User {
   patient   Patient?
   medecin   Medecin?
   messages  Message[]
+  chatbotMessages ChatbotMessage[]
 
   @@map("users")
 }
@@ -203,4 +204,31 @@ enum RendezVousStatus {
   COMPLETED
   CANCELLED
   NO_SHOW
+}
+
+// Medical Term model for the glossary
+model MedicalTerm {
+  id               Int      @id @default(autoincrement())
+  terme            String   @unique
+  definitionSimple String   @db.Text
+  definitionMedicale String @db.Text
+  conseils         String?  @db.Text
+  niveauRisque     String?
+  createdAt        DateTime @default(now())
+
+  @@map("medical_terms")
+}
+
+// Chatbot Message model for history
+model ChatbotMessage {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  role      Role
+  question  String   @db.Text
+  reponse   String   @db.Text
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("chatbot_messages")
 }

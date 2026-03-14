@@ -1,6 +1,6 @@
 /**
  * medecin/Messages.tsx
- * Médecin messaging interface for ChronicCare.
+ * Médecin messaging interface for VitaCare.
  *
  * Layout:
  *  ┌──────────────────────────────────────────┐
