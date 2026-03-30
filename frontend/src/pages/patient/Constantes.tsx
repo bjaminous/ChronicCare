@@ -80,10 +80,10 @@ const Constantes: React.FC = () => {
         <div className="space-y-6 md:space-y-8 animate-in fade-in duration-500">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                    <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Mes Constantes</h1>
-                    <p className="text-gray-600 mt-1">Gérez vos relevés de santé quotidiens.</p>
+                    <h1 className="text-3xl font-bold text-gray-900 dark:text-white tracking-tight">Mes Constantes</h1>
+                    <p className="text-gray-600 dark:text-slate-400 mt-1">Gérez vos relevés de santé quotidiens.</p>
                 </div>
-                <Button onClick={() => setIsModalOpen(true)} className="flex items-center gap-2 w-full sm:w-auto justify-center rounded-xl shadow-lg shadow-primary-100">
+                <Button onClick={() => setIsModalOpen(true)} className="flex items-center gap-2 w-full sm:w-auto justify-center rounded-xl shadow-lg shadow-primary-100 dark:shadow-none">
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
                     </svg>
@@ -95,46 +95,46 @@ const Constantes: React.FC = () => {
                 <div className="overflow-x-auto">
                     <table className="w-full text-left">
                         <thead>
-                            <tr className="border-b border-gray-100">
-                                <th className="px-4 py-4 text-sm font-semibold text-gray-600">Date & Heure</th>
-                                <th className="px-4 py-4 text-sm font-semibold text-gray-600">Tension (SYS/DIA)</th>
-                                <th className="px-4 py-4 text-sm font-semibold text-gray-600">Rythme (BPM)</th>
-                                <th className="px-4 py-4 text-sm font-semibold text-gray-600">Glycémie</th>
-                                <th className="px-4 py-4 text-sm font-semibold text-gray-600">Poids</th>
-                                <th className="px-4 py-4 text-sm font-semibold text-gray-600">O2 / Temp</th>
-                                <th className="px-4 py-4 text-sm font-semibold text-gray-600">Note</th>
+                            <tr className="border-b border-gray-100 dark:border-slate-800">
+                                <th className="px-4 py-4 text-sm font-semibold text-gray-600 dark:text-slate-400">Date & Heure</th>
+                                <th className="px-4 py-4 text-sm font-semibold text-gray-600 dark:text-slate-400">Tension (SYS/DIA)</th>
+                                <th className="px-4 py-4 text-sm font-semibold text-gray-600 dark:text-slate-400">Rythme (BPM)</th>
+                                <th className="px-4 py-4 text-sm font-semibold text-gray-600 dark:text-slate-400">Glycémie</th>
+                                <th className="px-4 py-4 text-sm font-semibold text-gray-600 dark:text-slate-400">Poids</th>
+                                <th className="px-4 py-4 text-sm font-semibold text-gray-600 dark:text-slate-400">O2 / Temp</th>
+                                <th className="px-4 py-4 text-sm font-semibold text-gray-600 dark:text-slate-400">Note</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-50">
                             {loading ? (
                                 Array(5).fill(0).map((_, i) => (
                                     <tr key={i} className="animate-pulse">
-                                        <td colSpan={7} className="px-4 py-4 h-12 bg-gray-50 rounded-lg"></td>
+                                        <td colSpan={7} className="px-4 py-4 h-12 bg-gray-50 dark:bg-slate-800/50 rounded-lg"></td>
                                     </tr>
                                 ))
                             ) : constantes.length > 0 ? (
                                 constantes.map((c) => (
-                                    <tr key={c.id} className="hover:bg-gray-50 transition-colors">
+                                    <tr key={c.id} className="hover:bg-gray-50 dark:hover:bg-slate-800/50 transition-colors">
                                         <td className="px-4 py-4 text-sm">
-                                            <p className="font-medium text-gray-900">{new Date(c.measuredAt).toLocaleDateString()}</p>
-                                            <p className="text-gray-500 text-xs">{new Date(c.measuredAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
+                                            <p className="font-medium text-gray-900 dark:text-white">{new Date(c.measuredAt).toLocaleDateString()}</p>
+                                            <p className="text-gray-500 dark:text-slate-500 text-xs">{new Date(c.measuredAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
                                         </td>
-                                        <td className="px-4 py-4 text-sm font-medium">
+                                        <td className="px-4 py-4 text-sm font-medium dark:text-slate-300">
                                             {(c.systolicBP || c.diastolicBP) ? `${c.systolicBP || '--'}/${c.diastolicBP || '--'}` : '-'}
                                         </td>
-                                        <td className="px-4 py-4 text-sm">{c.heartRate ? `${c.heartRate} BPM` : '-'}</td>
-                                        <td className="px-4 py-4 text-sm">{c.bloodGlucose ? `${c.bloodGlucose} mg/dL` : '-'}</td>
-                                        <td className="px-4 py-4 text-sm">{c.weight ? `${c.weight} kg` : '-'}</td>
-                                        <td className="px-4 py-4 text-sm">
+                                        <td className="px-4 py-4 text-sm dark:text-slate-400">{c.heartRate ? `${c.heartRate} BPM` : '-'}</td>
+                                        <td className="px-4 py-4 text-sm dark:text-slate-400">{c.bloodGlucose ? `${c.bloodGlucose} mg/dL` : '-'}</td>
+                                        <td className="px-4 py-4 text-sm dark:text-slate-400">{c.weight ? `${c.weight} kg` : '-'}</td>
+                                        <td className="px-4 py-4 text-sm dark:text-slate-400">
                                             <p>{c.oxygenSaturation ? `${c.oxygenSaturation}% O2` : ''}</p>
-                                            <p className="text-xs text-gray-500">{c.temperature ? `${c.temperature}°C` : ''}</p>
+                                            <p className="text-xs text-gray-500 dark:text-slate-500">{c.temperature ? `${c.temperature}°C` : ''}</p>
                                         </td>
-                                        <td className="px-4 py-4 text-sm text-gray-500 truncate max-w-[150px]">{c.notes || '-'}</td>
+                                        <td className="px-4 py-4 text-sm text-gray-500 dark:text-slate-500 truncate max-w-[150px]">{c.notes || '-'}</td>
                                     </tr>
                                 ))
                             ) : (
                                 <tr>
-                                    <td colSpan={7} className="px-4 py-12 text-center text-gray-500">
+                                    <td colSpan={7} className="px-4 py-12 text-center text-gray-500 dark:text-slate-500">
                                         Aucune mesure enregistrée pour le moment.
                                     </td>
                                 </tr>
@@ -223,10 +223,10 @@ const Constantes: React.FC = () => {
                     </div>
 
                     <div className="space-y-1">
-                        <label className="label">Notes / Observations</label>
+                        <label className="label dark:text-slate-300">Notes / Observations</label>
                         <textarea
                             name="notes"
-                            className="input min-h-[100px]"
+                            className="input min-h-[100px] dark:bg-slate-900 dark:border-slate-700 dark:text-white"
                             placeholder="Comment vous sentez-vous ?"
                             value={formData.notes}
                             onChange={handleInputChange}

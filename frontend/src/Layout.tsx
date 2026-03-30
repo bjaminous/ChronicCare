@@ -16,7 +16,7 @@ const Layout: React.FC<LayoutProps> = ({ children, showSidebar = true }) => {
     const closeSidebar = () => setIsSidebarOpen(false);
 
     return (
-        <div className="min-h-screen flex flex-col bg-gray-50">
+        <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-slate-900 transition-colors duration-300">
             <Header onMenuClick={toggleSidebar} />
             <div className="flex flex-1 overflow-hidden relative">
                 {showSidebar && (

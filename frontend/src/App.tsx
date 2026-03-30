@@ -20,6 +20,7 @@ import Graphiques from './pages/patient/Graphiques';
 import Messages from './pages/patient/Messages';
 import RendezVousPage from './pages/patient/RendezVous';
 import PatientChatbot from './pages/patient/Chatbot';
+import PatientOrdonnances from './pages/patient/Ordonnances';
 
 // Medecin Pages
 import MedecinDashboard from './pages/medecin/Dashboard';
@@ -36,6 +37,8 @@ import Assistant from './pages/Support/Assistant';
 import AdminDashboard from './pages/admin/Dashboard';
 import UsersManagement from './pages/admin/Users';
 import LogsViewer from './pages/admin/Logs';
+import AdminLogin from './pages/admin/auth/AdminLogin';
+import AdminRegister from './pages/admin/auth/AdminRegister';
 
 // Redirect helper
 const DashboardRouter: React.FC = () => {
@@ -84,6 +87,10 @@ const App: React.FC = () => {
                     <Route path="/register" element={<Register />} />
                     <Route path="/forgot-password" element={<ForgotPassword />} />
 
+                    {/* Admin Auth Routes */}
+                    <Route path="/admin/login" element={<AdminLogin />} />
+                    <Route path="/admin/register" element={<AdminRegister />} />
+
                     <Route path="/dashboard" element={
                         <ProtectedRoute>
                             <DashboardRouter />
@@ -99,6 +106,11 @@ const App: React.FC = () => {
                     <Route path="/graphiques" element={
                         <ProtectedRoute allowedRoles={[Role.PATIENT]}>
                             <Graphiques />
+                        </ProtectedRoute>
+                    } />
+                    <Route path="/ordonnances" element={
+                        <ProtectedRoute allowedRoles={[Role.PATIENT]}>
+                            <PatientOrdonnances />
                         </ProtectedRoute>
                     } />
 

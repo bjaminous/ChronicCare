@@ -18,7 +18,18 @@ export enum LogLevel {
 class Logger {
     private formatMessage(level: LogLevel, message: string, meta?: any): string {
         const timestamp = new Date().toISOString();
-        const metaStr = meta ? ` | ${JSON.stringify(meta)}` : '';
+        let metaStr = '';
+        if (meta) {
+            if (meta instanceof Error) {
+                metaStr = ` | ${JSON.stringify({
+                    ...meta,
+                    message: meta.message,
+                    stack: meta.stack
+                })}`;
+            } else {
+                metaStr = ` | ${JSON.stringify(meta)}`;
+            }
+        }
         return `[${timestamp}] [${level}] ${message}${metaStr}\n`;
     }
 

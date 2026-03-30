@@ -43,7 +43,7 @@ const ConversationItem: React.FC<{
         aria-current={isActive ? 'true' : undefined}
         className={`
             w-full text-left px-4 py-3 flex items-center gap-3 transition-colors duration-150
-            ${isActive ? 'bg-emerald-50 border-l-4 border-emerald-600' : 'hover:bg-gray-50 border-l-4 border-transparent'}
+            ${isActive ? 'bg-emerald-50 dark:bg-emerald-950/20 border-l-4 border-emerald-600' : 'hover:bg-gray-50 dark:hover:bg-slate-800/50 border-l-4 border-transparent'}
         `}
     >
         {/* Avatar */}
@@ -53,21 +53,21 @@ const ConversationItem: React.FC<{
 
         <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between">
-                <span className="text-sm font-semibold text-gray-800 truncate">
+                <span className="text-sm font-semibold text-gray-800 dark:text-white truncate">
                     Dr {conv.partnerFirstName} {conv.partnerLastName}
                 </span>
                 {conv.lastMessageAt ? (
-                    <time className="text-[10px] text-gray-400 flex-shrink-0 ml-1">
+                    <time className="text-[10px] text-gray-400 dark:text-slate-500 flex-shrink-0 ml-1">
                         {new Date(conv.lastMessageAt).toLocaleTimeString('fr-FR', {
                             hour: '2-digit',
                             minute: '2-digit',
                         })}
                     </time>
                 ) : (
-                    <span className="text-[10px] text-emerald-600 font-medium">Nouveau</span>
+                    <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">Nouveau</span>
                 )}
             </div>
-            <p className="text-xs text-gray-500 truncate mt-0.5">
+            <p className="text-xs text-gray-500 dark:text-slate-400 truncate mt-0.5">
                 {conv.lastMessage || (conv.specialization ? `${conv.specialization}` : 'Démarrer une conversation')}
             </p>
         </div>
@@ -86,22 +86,22 @@ const ConversationItem: React.FC<{
 
 /** Empty state for the conversation list */
 const NoConversations: React.FC = () => (
-    <div className="flex flex-col items-center justify-center flex-1 px-6 text-center text-gray-400 py-16">
-        <svg className="w-14 h-14 mb-4 opacity-25" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+    <div className="flex flex-col items-center justify-center flex-1 px-6 text-center py-16">
+        <svg className="w-14 h-14 mb-4 opacity-25 text-gray-400 dark:text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
         </svg>
-        <p className="text-sm font-medium text-gray-500">Aucune conversation</p>
-        <p className="text-xs mt-1">Votre médecin vous écrira ici.</p>
+        <p className="text-sm font-medium text-gray-500 dark:text-slate-400">Aucune conversation</p>
+        <p className="text-xs mt-1 text-gray-400 dark:text-slate-500">Votre médecin vous écrira ici.</p>
     </div>
 );
 
 /** Empty state for when no conversation thread is selected */
 const NoChatSelected: React.FC = () => (
-    <div className="flex flex-col items-center justify-center flex-1 text-center text-gray-400">
-        <svg className="w-16 h-16 mb-4 opacity-20" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+    <div className="flex flex-col items-center justify-center flex-1 text-center">
+        <svg className="w-16 h-16 mb-4 opacity-20 text-gray-400 dark:text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
         </svg>
-        <p className="text-sm">Sélectionnez une conversation</p>
+        <p className="text-sm text-gray-500 dark:text-slate-400">Sélectionnez une conversation</p>
     </div>
 );
 
@@ -238,25 +238,25 @@ const PatientMessages: React.FC = () => {
         <div className="flex flex-col h-[calc(100vh-100px)]">
             {/* Page header */}
             <div className="mb-4">
-                <h1 className="text-2xl font-bold text-gray-900">Messages</h1>
-                <p className="text-sm text-gray-500 mt-0.5">
+                <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Messages</h1>
+                <p className="text-sm text-gray-500 dark:text-slate-400 mt-0.5">
                     Échangez en toute sécurité avec votre équipe médicale.
                 </p>
             </div>
 
             {/* Chat shell */}
-            <div className="flex flex-1 overflow-hidden rounded-2xl border border-gray-200 shadow-sm bg-white min-h-0">
+            <div className="flex flex-1 overflow-hidden rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm bg-white dark:bg-slate-900 min-h-0">
                 {/* ── Left panel: Conversation list ────────────────────────── */}
                 <aside
                     aria-label="Conversations"
                     className={`
                         ${showChat ? 'hidden md:flex' : 'flex'} flex-col
-                        w-full md:w-72 lg:w-80 border-r border-gray-100 flex-shrink-0
+                        w-full md:w-72 lg:w-80 border-r border-gray-100 dark:border-slate-800 flex-shrink-0
                     `}
                 >
                     {/* Sidebar header */}
-                    <div className="px-4 py-3 border-b border-gray-100">
-                        <h2 className="text-sm font-semibold text-gray-700">
+                    <div className="px-4 py-3 border-b border-gray-100 dark:border-slate-800">
+                        <h2 className="text-sm font-semibold text-gray-700 dark:text-slate-400">
                             Mes conversations
                         </h2>
                     </div>
@@ -268,10 +268,10 @@ const PatientMessages: React.FC = () => {
                             <div className="p-4 space-y-3">
                                 {[1, 2, 3].map((i) => (
                                     <div key={i} className="flex items-center gap-3 animate-pulse">
-                                        <div className="w-11 h-11 rounded-full bg-gray-200" />
+                                        <div className="w-11 h-11 rounded-full bg-gray-200 dark:bg-slate-800" />
                                         <div className="flex-1 space-y-2">
-                                            <div className="h-3 bg-gray-200 rounded w-3/4" />
-                                            <div className="h-2 bg-gray-200 rounded w-1/2" />
+                                            <div className="h-3 bg-gray-200 dark:bg-slate-800 rounded w-3/4" />
+                                            <div className="h-2 bg-gray-200 dark:bg-slate-800 rounded w-1/2" />
                                         </div>
                                     </div>
                                 ))}
@@ -304,11 +304,11 @@ const PatientMessages: React.FC = () => {
                     {activePartnerId && activePartner ? (
                         <>
                             {/* Thread header */}
-                            <div className="flex items-center gap-3 px-4 py-3 border-b border-gray-100 bg-gray-50/60">
+                            <div className="flex items-center gap-3 px-4 py-3 border-b border-gray-100 dark:border-slate-800 bg-gray-50/60 dark:bg-slate-800/20">
                                 {/* Back button (mobile only) */}
                                 <button
                                     onClick={() => setShowChat(false)}
-                                    className="md:hidden p-1 rounded-lg hover:bg-gray-200 text-gray-500"
+                                    className="md:hidden p-1 rounded-lg hover:bg-gray-200 dark:hover:bg-slate-800 text-gray-500 dark:text-slate-400"
                                     aria-label="Retour à la liste"
                                 >
                                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -320,10 +320,10 @@ const PatientMessages: React.FC = () => {
                                     {activePartner.firstName[0]}{activePartner.lastName[0]}
                                 </div>
                                 <div>
-                                    <p className="text-sm font-semibold text-gray-800">
+                                    <p className="text-sm font-semibold text-gray-800 dark:text-white">
                                         Dr {activePartner.firstName} {activePartner.lastName}
                                     </p>
-                                    <p className="text-xs text-emerald-600 flex items-center gap-1">
+                                    <p className="text-xs text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
                                         <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                                         En ligne
                                     </p>
@@ -333,7 +333,7 @@ const PatientMessages: React.FC = () => {
                             {/* Messages list */}
                             {threadLoading ? (
                                 <div className="flex-1 flex items-center justify-center">
-                                    <div className="flex flex-col items-center gap-3 text-gray-400">
+                                    <div className="flex flex-col items-center gap-3 text-gray-400 dark:text-slate-600">
                                         <svg className="w-8 h-8 animate-spin text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                                             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4l3-3-3-3v4a8 8 0 010 16v-4l-3 3 3 3v-4a8 8 0 01-8-8z" />
@@ -349,7 +349,7 @@ const PatientMessages: React.FC = () => {
                                     className="flex-1 overflow-y-auto px-4 py-6 space-y-4 scroll-smooth"
                                 >
                                     {messages.length === 0 ? (
-                                        <li className="text-center text-gray-400 text-sm py-12">
+                                        <li className="text-center text-gray-400 dark:text-slate-600 text-sm py-12">
                                             Aucun message — commencez la conversation !
                                         </li>
                                     ) : (
@@ -368,7 +368,7 @@ const PatientMessages: React.FC = () => {
                             {sendError && (
                                 <div
                                     role="alert"
-                                    className="mx-4 mb-2 px-4 py-2 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700 flex items-center gap-2"
+                                    className="mx-4 mb-2 px-4 py-2 rounded-lg bg-red-50 dark:bg-danger-950/20 border border-red-200 dark:border-danger-800 text-sm text-red-700 dark:text-danger-400 flex items-center gap-2"
                                 >
                                     <svg className="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />

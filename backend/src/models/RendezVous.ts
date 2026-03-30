@@ -1,4 +1,4 @@
-import { RendezVousStatus } from '@prisma/client';
+import { RendezVousStatus, RendezVousType } from '@prisma/client';
 
 export interface RendezVousDTO {
     id: number;
@@ -7,6 +7,7 @@ export interface RendezVousDTO {
     dateTime: Date;
     duration: number;
     status: RendezVousStatus;
+    type: RendezVousType;
     reason?: string | null;
     notes?: string | null;
     createdAt: Date;
@@ -19,6 +20,7 @@ export interface CreateRendezVousDTO {
     dateTime: Date;
     duration?: number;
     status?: RendezVousStatus;
+    type?: RendezVousType;
     reason?: string;
     notes?: string;
 }
@@ -27,6 +29,7 @@ export interface UpdateRendezVousDTO {
     dateTime?: Date;
     duration?: number;
     status?: RendezVousStatus;
+    type?: RendezVousType;
     reason?: string;
     notes?: string;
 }

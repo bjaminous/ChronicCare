@@ -59,7 +59,7 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({ message, isSent }) => {
             {!isSent && (
                 <div
                     aria-hidden="true"
-                    className="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-600 flex items-center justify-center text-white text-xs font-bold select-none"
+                    className="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-600 dark:bg-emerald-700 flex items-center justify-center text-white text-xs font-bold select-none"
                 >
                     {message.sender.firstName[0]}
                     {message.sender.lastName[0]}
@@ -72,15 +72,15 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({ message, isSent }) => {
                     className={`
                         px-4 py-3 rounded-2xl shadow-sm text-sm leading-relaxed
                         ${isSent
-                            ? 'bg-emerald-600 text-white rounded-tr-none'
-                            : 'bg-white border border-gray-100 text-gray-800 rounded-tl-none'
+                            ? 'bg-emerald-600 dark:bg-emerald-700 text-white rounded-tr-none'
+                            : 'bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 text-gray-800 dark:text-slate-200 rounded-tl-none'
                         }
                     `}
                 >
                     {/* Subject line (optional) */}
                     {message.subject && (
                         <p
-                            className={`text-xs font-semibold mb-1 ${isSent ? 'text-emerald-100' : 'text-emerald-700'
+                            className={`text-xs font-semibold mb-1 ${isSent ? 'text-emerald-100' : 'text-emerald-700 dark:text-emerald-400'
                                 }`}
                         >
                             {message.subject}
@@ -97,7 +97,7 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({ message, isSent }) => {
                 >
                     <time
                         dateTime={message.createdAt}
-                        className="text-[10px] text-gray-400"
+                        className="text-[10px] text-gray-400 dark:text-slate-500"
                     >
                         {timeLabel}
                     </time>

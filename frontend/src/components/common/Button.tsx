@@ -22,7 +22,7 @@ const Button: React.FC<ButtonProps> = ({
         secondary: 'btn-secondary',
         danger: 'btn-danger',
         outline: 'btn-outline',
-        ghost: 'hover:bg-gray-100 text-gray-700',
+        ghost: 'hover:bg-gray-100 dark:hover:bg-slate-800 text-gray-700 dark:text-slate-300',
     };
 
     const sizeStyles = {

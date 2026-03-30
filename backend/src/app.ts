@@ -10,6 +10,7 @@ import assistantRoutes from './routes/assistant.routes';
 import messageRoutes from './routes/messages';
 import chatbotRoutes from './routes/chatbot';
 import medicalTermsRoutes from './routes/medicalTerms';
+import ordonnanceRoutes from './routes/ordonnance.routes';
 import logger from './utils/logger';
 
 // Load environment variables
@@ -41,6 +42,7 @@ app.use('/api/assistant', assistantRoutes);
 app.use('/api/messages', messageRoutes);
 app.use('/api/chatbot', chatbotRoutes);
 app.use('/api/medical-terms', medicalTermsRoutes);
+app.use('/api/ordonnances', ordonnanceRoutes);
 
 // Health check route
 app.get('/health', (_req: Request, res: Response) => {
@@ -60,6 +62,7 @@ app.get('/', (_req: Request, res: Response) => {
             constantes: '/api/constantes',
             assistant: '/api/assistant',
             messages: '/api/messages',
+            ordonnances: '/api/ordonnances',
         },
     });
 });

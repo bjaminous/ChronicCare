@@ -28,8 +28,8 @@ const Input: React.FC<InputProps> = ({
                 className={`input ${error ? 'input-error' : ''} ${className}`}
                 {...props}
             />
-            {error && <p className="mt-1 text-sm text-danger-600 font-medium">{error}</p>}
-            {!error && helperText && <p className="mt-1 text-sm text-gray-500">{helperText}</p>}
+            {error && <p className="mt-1 text-sm text-danger-600 dark:text-danger-400 font-medium">{error}</p>}
+            {!error && helperText && <p className="mt-1 text-sm text-gray-500 dark:text-slate-500">{helperText}</p>}
         </div>
     );
 };

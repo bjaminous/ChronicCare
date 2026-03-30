@@ -39,8 +39,8 @@ const Login: React.FC = () => {
         <div className="min-h-screen bg-gradient-to-br from-primary-600 via-primary-500 to-secondary-600 flex items-center justify-center p-4 relative overflow-hidden">
             {/* Background Decorative Elements */}
             <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-                <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-white opacity-10 rounded-full blur-3xl animate-pulse" />
-                <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-secondary-300 opacity-10 rounded-full blur-3xl animate-pulse" />
+                <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-white dark:bg-primary-900 opacity-10 rounded-full blur-3xl animate-pulse" />
+                <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-secondary-300 dark:bg-secondary-900 opacity-10 rounded-full blur-3xl animate-pulse" />
             </div>
 
             <div className="w-full max-w-md animate-fade-in-up relative z-10">
@@ -52,14 +52,14 @@ const Login: React.FC = () => {
                     <p className="text-primary-50 mt-3 font-medium opacity-90">Votre santé, notre priorité au quotidien</p>
                 </div>
 
-                <Card className="glass p-8 rounded-3xl animate-fade-in">
-                    <h2 className="text-2xl font-bold text-gray-800 mb-8 flex items-center gap-3">
-                        <span className="w-8 h-1 bg-primary-600 rounded-full"></span>
+                <Card className="glass p-8 rounded-3xl animate-fade-in border-white/20 dark:border-slate-800/20">
+                    <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-8 flex items-center gap-3">
+                        <span className="w-8 h-1 bg-primary-600 dark:bg-primary-400 rounded-full"></span>
                         Connexion
                     </h2>
 
                     {error && (
-                        <div className="bg-danger-50 text-danger-700 p-4 rounded-xl mb-8 text-sm flex items-center gap-3 border border-danger-100 transition-all duration-300">
+                        <div className="bg-danger-50 dark:bg-danger-900/30 text-danger-700 dark:text-danger-400 p-4 rounded-xl mb-8 text-sm flex items-center gap-3 border border-danger-100 dark:border-danger-800 transition-all duration-300">
                             <svg className="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
@@ -80,8 +80,8 @@ const Login: React.FC = () => {
 
                         <div className="space-y-1">
                             <div className="flex justify-between items-center mb-1">
-                                <label className="label mb-0 text-gray-700 font-semibold">Mot de passe</label>
-                                <Link to="/forgot-password" className="text-sm font-bold text-primary-600 hover:text-primary-700 transition-colors">
+                                <label className="label mb-0 text-gray-700 dark:text-slate-200 font-semibold">Mot de passe</label>
+                                <Link to="/forgot-password" className="text-sm font-bold text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors">
                                     Oublié ?
                                 </Link>
                             </div>
@@ -106,10 +106,10 @@ const Login: React.FC = () => {
                         </div>
                     </form>
 
-                    <div className="mt-10 pt-8 border-t border-gray-200 border-opacity-40 text-center">
-                        <p className="text-gray-600">
+                    <div className="mt-10 pt-8 border-t border-gray-200 dark:border-slate-800 border-opacity-40 text-center">
+                        <p className="text-gray-600 dark:text-slate-400">
                             Pas encore de compte ?{' '}
-                            <Link to="/register" className="font-extrabold text-primary-600 hover:text-primary-700 underline-offset-4 hover:underline transition-all">
+                            <Link to="/register" className="font-extrabold text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 underline-offset-4 hover:underline transition-all">
                                 Inscrivez-vous
                             </Link>
                         </p>

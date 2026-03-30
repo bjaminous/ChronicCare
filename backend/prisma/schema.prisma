@@ -51,6 +51,7 @@ model Patient {
   constantes      Constante[]
   alertes         Alerte[]
   rendezVous      RendezVous[]
+  ordonnances     Ordonnance[]
 
   @@map("patients")
 }
@@ -70,6 +71,7 @@ model Medecin {
   patients       Patient[]    @relation("AssignedPatients")
   rendezVous     RendezVous[]
   disponibilites Disponibilite[]
+  ordonnances    Ordonnance[]
 
   @@map("medecins")
 }
@@ -141,6 +143,7 @@ model RendezVous {
   dateTime    DateTime
   duration    Int               @default(30) // minutes
   status      RendezVousStatus  @default(SCHEDULED)
+  type        RendezVousType    @default(PRESENTIEL)
   reason      String?           @db.Text
   notes       String?           @db.Text
   createdAt   DateTime          @default(now())
@@ -206,6 +209,11 @@ enum RendezVousStatus {
   NO_SHOW
 }
 
+enum RendezVousType {
+  PRESENTIEL
+  VISIO
+}
+
 // Medical Term model for the glossary
 model MedicalTerm {
   id               Int      @id @default(autoincrement())
@@ -231,4 +239,24 @@ model ChatbotMessage {
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("chatbot_messages")
+}
+
+// Ordonnance model - Prescriptions
+model Ordonnance {
+  id           Int      @id @default(autoincrement())
+  patientId    Int
+  medecinId    Int
+  date         DateTime @default(now())
+  medicaments  Json     // Array of { nom: string, posologie: string, duree: string }
+  instructions String?  @db.Text
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Relations
+  patient      Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  medecin      Medecin  @relation(fields: [medecinId], references: [id], onDelete: Cascade)
+
+  @@map("ordonnances")
+  @@index([patientId, date])
+  @@index([medecinId, date])
 }

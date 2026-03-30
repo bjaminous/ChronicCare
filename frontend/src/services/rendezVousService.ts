@@ -37,8 +37,8 @@ export const rendezVousService = {
     },
 
     // Book a specific slot
-    async bookSlot(slotId: number, reason?: string): Promise<RendezVous> {
-        const response = await api.post(`/patients/rendez-vous/${slotId}/book`, { reason });
+    async bookSlot(slotId: number, reason?: string, type: 'PRESENTIEL' | 'VISIO' = 'PRESENTIEL'): Promise<RendezVous> {
+        const response = await api.post(`/patients/rendez-vous/${slotId}/book`, { reason, type });
         return response.data;
     }
 };

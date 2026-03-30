@@ -41,6 +41,14 @@ export class AuthService {
                 },
             });
 
+            // If user is registering as ADMIN, check for the secret key
+            if (userData.role === Role.ADMIN) {
+                const adminKey = (additionalData as any)?.adminRegistrationKey;
+                if (!adminKey || adminKey !== process.env.ADMIN_REGISTRATION_KEY) {
+                    throw new Error('Clé d\'enregistrement administrateur invalide');
+                }
+            }
+
             // Create role-specific record
             if (userData.role === Role.PATIENT && additionalData) {
                 const pData = additionalData as any;

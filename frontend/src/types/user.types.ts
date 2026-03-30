@@ -37,6 +37,7 @@ export interface RegisterData {
     specialization?: string;
     licenseNumber?: string;
     yearsOfExperience?: number;
+    adminRegistrationKey?: string;
 }
 
 export interface AuthResponse {

@@ -320,7 +320,7 @@ export class PatientController {
             }
 
             const { slotId } = req.params;
-            const { reason } = req.body;
+            const { reason, type = 'PRESENTIEL' } = req.body;
 
             const patient = await prisma.patient.findFirst({
                 where: { userId: req.user.userId }
@@ -348,6 +348,7 @@ export class PatientController {
                         medecinId: slot.medecinId,
                         dateTime: slot.dateTime,
                         reason,
+                        type,
                         status: 'SCHEDULED'
                     }
                 }),

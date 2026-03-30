@@ -31,15 +31,15 @@ const LogsViewer: React.FC = () => {
         <div className="space-y-8">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div>
-                    <h1 className="text-3xl font-bold text-gray-900 underline decoration-primary-500 underline-offset-8 decoration-4">Journaux Système</h1>
-                    <p className="text-gray-600 mt-4">Consultation technique des événements et erreurs du backend.</p>
+                    <h1 className="text-3xl font-bold text-gray-900 dark:text-white underline decoration-primary-500 underline-offset-8 decoration-4">Journaux Système</h1>
+                    <p className="text-gray-600 dark:text-slate-400 mt-4">Consultation technique des événements et erreurs du backend.</p>
                 </div>
                 <div className="w-full md:w-64">
                     <Input
                         placeholder="Filtrer les messages..."
                         value={filter}
                         onChange={(e) => setFilter(e.target.value)}
-                        className="rounded-xl border-gray-200"
+                        className="rounded-xl border-gray-200 dark:border-slate-700"
                     />
                 </div>
             </div>

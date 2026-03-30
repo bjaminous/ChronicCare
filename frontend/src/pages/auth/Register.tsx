@@ -75,8 +75,8 @@ const Register: React.FC = () => {
         <div className="min-h-screen bg-gradient-to-br from-primary-600 via-primary-500 to-secondary-600 flex items-center justify-center p-4 py-12 relative overflow-hidden">
             {/* Background Decorative Elements */}
             <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-                <div className="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-white opacity-5 rounded-full blur-3xl animate-pulse" />
-                <div className="absolute bottom-[-10%] left-[-10%] w-[50%] h-[50%] bg-secondary-300 opacity-5 rounded-full blur-3xl animate-pulse" />
+                <div className="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-white dark:bg-primary-900 opacity-5 rounded-full blur-3xl animate-pulse" />
+                <div className="absolute bottom-[-10%] left-[-10%] w-[50%] h-[50%] bg-secondary-300 dark:bg-secondary-900 opacity-5 rounded-full blur-3xl animate-pulse" />
             </div>
 
             <div className="w-full max-w-xl animate-fade-in-up relative z-10">
@@ -96,9 +96,9 @@ const Register: React.FC = () => {
                                 <div className="flex flex-col items-center">
                                     <div
                                         className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 font-bold border-2 ${step === i
-                                            ? 'bg-white text-primary-600 border-white shadow-lg scale-110 opacity-100'
+                                            ? 'bg-white dark:bg-primary-500 text-primary-600 dark:text-white border-white dark:border-primary-500 shadow-lg scale-110 opacity-100'
                                             : step > i
-                                                ? 'bg-primary-300 text-white border-primary-300'
+                                                ? 'bg-primary-300 dark:bg-primary-700 text-white border-primary-300 dark:border-primary-700'
                                                 : 'bg-white bg-opacity-20 text-white border-white border-opacity-30'
                                             }`}
                                     >
@@ -116,9 +116,9 @@ const Register: React.FC = () => {
                     </div>
                 </div>
 
-                <Card className="glass p-10 rounded-3xl animate-fade-in">
+                <Card className="glass p-10 rounded-3xl animate-fade-in border-white/20 dark:border-slate-800/20">
                     {error && (
-                        <div className="bg-danger-50 text-danger-700 p-4 rounded-xl mb-8 text-sm flex items-center gap-3 border border-danger-100 animate-shake">
+                        <div className="bg-danger-50 dark:bg-danger-900/30 text-danger-700 dark:text-danger-400 p-4 rounded-xl mb-8 text-sm flex items-center gap-3 border border-danger-100 dark:border-danger-800 animate-shake">
                             <svg className="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
@@ -129,15 +129,15 @@ const Register: React.FC = () => {
                     <form onSubmit={handleSubmit} className="space-y-6">
                         {step === 1 && (
                             <div className="space-y-6 animate-fade-in">
-                                <h3 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
-                                    <span className="w-2 h-8 bg-primary-600 rounded-full"></span>
+                                <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-4 flex items-center gap-2">
+                                    <span className="w-2 h-8 bg-primary-600 dark:bg-primary-400 rounded-full"></span>
                                     Choisissez votre rôle
                                 </h3>
-                                <div className="grid grid-cols-2 gap-4 p-1 bg-gray-100 bg-opacity-50 rounded-2xl border border-gray-200">
+                                <div className="grid grid-cols-2 gap-4 p-1 bg-gray-100 dark:bg-slate-800/50 bg-opacity-50 rounded-2xl border border-gray-200 dark:border-slate-700">
                                     <button
                                         type="button"
                                         onClick={() => setRole(Role.PATIENT)}
-                                        className={`py-3 text-sm font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 ${role === Role.PATIENT ? 'bg-white text-primary-700 shadow-xl border border-primary-100 scale-[1.02]' : 'text-gray-500 hover:text-gray-700'}`}
+                                        className={`py-3 text-sm font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 ${role === Role.PATIENT ? 'bg-white dark:bg-slate-700 text-primary-700 dark:text-primary-400 shadow-xl border border-primary-100 dark:border-slate-600 scale-[1.02]' : 'text-gray-500 dark:text-slate-400 hover:text-gray-700 dark:hover:text-slate-200'}`}
                                     >
                                         <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
@@ -147,7 +147,7 @@ const Register: React.FC = () => {
                                     <button
                                         type="button"
                                         onClick={() => setRole(Role.MEDECIN)}
-                                        className={`py-3 text-sm font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 ${role === Role.MEDECIN ? 'bg-white text-primary-700 shadow-xl border border-primary-100 scale-[1.02]' : 'text-gray-500 hover:text-gray-700'}`}
+                                        className={`py-3 text-sm font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 ${role === Role.MEDECIN ? 'bg-white dark:bg-slate-700 text-primary-700 dark:text-primary-400 shadow-xl border border-primary-100 dark:border-slate-600 scale-[1.02]' : 'text-gray-500 dark:text-slate-400 hover:text-gray-700 dark:hover:text-slate-200'}`}
                                     >
                                         <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
@@ -195,10 +195,10 @@ const Register: React.FC = () => {
                             </div>
                         )}
 
-                        {step === 2 && (
+                         {step === 2 && (
                             <div className="space-y-6 animate-fade-in">
-                                <h3 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
-                                    <span className="w-2 h-8 bg-primary-600 rounded-full"></span>
+                                <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-4 flex items-center gap-2">
+                                    <span className="w-2 h-8 bg-primary-600 dark:bg-primary-400 rounded-full"></span>
                                     Informations personnelles
                                 </h3>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -239,8 +239,8 @@ const Register: React.FC = () => {
 
                         {step === 3 && (
                             <div className="space-y-6 animate-fade-in">
-                                <h3 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
-                                    <span className="w-2 h-8 bg-primary-600 rounded-full"></span>
+                                <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-4 flex items-center gap-2">
+                                    <span className="w-2 h-8 bg-primary-600 dark:bg-primary-400 rounded-full"></span>
                                     Détails professionnels & santé
                                 </h3>
                                 {role === Role.PATIENT ? (
@@ -255,12 +255,12 @@ const Register: React.FC = () => {
                                             className="bg-white bg-opacity-50"
                                         />
                                         <div className="space-y-2">
-                                            <label className="label font-semibold text-gray-700">Groupe Sanguin</label>
+                                            <label className="label font-semibold text-gray-700 dark:text-slate-200">Groupe Sanguin</label>
                                             <select
                                                 name="bloodType"
                                                 value={formData.bloodType}
                                                 onChange={handleInputChange}
-                                                className="input bg-white bg-opacity-50 py-3 rounded-xl border-gray-200 focus:bg-white transition-all font-medium"
+                                                className="input bg-white dark:bg-slate-800 bg-opacity-50 dark:bg-opacity-50 py-3 rounded-xl border-gray-200 dark:border-slate-700 focus:bg-white dark:focus:bg-slate-700 transition-all font-medium text-gray-900 dark:text-white"
                                             >
                                                 <option value="">Sélectionner</option>
                                                 <option value="A+">A+</option>
@@ -305,14 +305,14 @@ const Register: React.FC = () => {
                         )}
                     </form>
 
-                    <div className="mt-10 pt-8 border-t border-gray-200 border-opacity-40 text-center">
-                        <p className="text-gray-600 font-medium">
-                            Déjà inscrit ?{' '}
-                            <Link to="/login" className="font-extrabold text-primary-600 hover:text-primary-700 underline-offset-4 hover:underline transition-all">
-                                Connectez-vous
-                            </Link>
-                        </p>
-                    </div>
+                    <div className="mt-10 pt-8 border-t border-gray-200 dark:border-slate-800 border-opacity-40 text-center">
+                                <p className="text-gray-600 dark:text-slate-400 font-medium">
+                                    Déjà inscrit ?{' '}
+                                    <Link to="/login" className="font-extrabold text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 underline-offset-4 hover:underline transition-all">
+                                        Connectez-vous
+                                    </Link>
+                                </p>
+                            </div>
                 </Card>
 
                 <p className="text-center text-white text-sm mt-10 opacity-70 font-medium tracking-wide">

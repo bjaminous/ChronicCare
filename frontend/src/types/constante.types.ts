@@ -65,6 +65,11 @@ export enum RendezVousStatus {
     NO_SHOW = 'NO_SHOW',
 }
 
+export enum RendezVousType {
+    PRESENTIEL = 'PRESENTIEL',
+    VISIO = 'VISIO',
+}
+
 export interface RendezVous {
     id: number;
     patientId: number;
@@ -72,6 +77,7 @@ export interface RendezVous {
     dateTime: string;
     duration: number;
     status: RendezVousStatus;
+    type: RendezVousType;
     reason?: string;
     notes?: string;
     medecin?: {

@@ -56,7 +56,7 @@ const ChatInput: React.FC<ChatInputProps> = ({
     return (
         <form
             onSubmit={handleSubmit}
-            className="flex items-end gap-3 p-4 border-t border-gray-100 bg-white"
+            className="flex items-end gap-3 p-4 border-t border-gray-100 dark:border-slate-800 bg-white dark:bg-slate-900"
             aria-label="Formulaire de message"
         >
             {/* Textarea */}
@@ -75,8 +75,8 @@ const ChatInput: React.FC<ChatInputProps> = ({
                 aria-label="Saisir un message"
                 aria-multiline="true"
                 className={`
-                    flex-1 resize-none rounded-2xl border border-gray-200 px-4 py-3
-                    text-sm text-gray-800 placeholder-gray-400 bg-gray-50
+                    flex-1 resize-none rounded-2xl border border-gray-200 dark:border-slate-700 px-4 py-3
+                    text-sm text-gray-800 dark:text-slate-200 placeholder-gray-400 dark:placeholder-slate-600 bg-gray-50 dark:bg-slate-800
                     focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent
                     transition-all duration-200 max-h-[120px] overflow-y-auto
                     ${disabled ? 'opacity-50 cursor-not-allowed' : ''}
@@ -90,9 +90,9 @@ const ChatInput: React.FC<ChatInputProps> = ({
                 aria-label="Envoyer le message"
                 className={`
                     flex-shrink-0 w-11 h-11 rounded-full flex items-center justify-center
-                    bg-emerald-600 text-white shadow-md
+                    bg-emerald-600 dark:bg-emerald-700 text-white shadow-md
                     transition-all duration-200
-                    hover:bg-emerald-700 active:scale-95
+                    hover:bg-emerald-700 dark:hover:bg-emerald-600 active:scale-95
                     disabled:opacity-40 disabled:cursor-not-allowed disabled:scale-100
                     focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2
                 `}
